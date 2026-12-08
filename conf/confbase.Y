@@ -169,12 +169,19 @@ CF_DECLS
 %type <v> conf_expr bytestring_expr text_or_ipa bytestring_or_text
 
 %nonassoc PREFIX_DUMMY
-%left AND OR
+%nonassoc LEGACY_EMPTY
+%left OR
+%left AND
 %nonassoc '=' '<' '>' '~' GEQ LEQ NEQ NMA IMP PO PC
-%left '|' '&'
+%left '|'
+%left '^'
+%left '&'
+%left SHR SHL SAR
 %left '+' '-' PP
 %left '*' '/' '%'
+%nonassoc BITNOT
 %left '!'
+%nonassoc NEG
 %nonassoc '.'
 
 %initial-action
